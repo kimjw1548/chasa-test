@@ -401,6 +401,14 @@ main{padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:calc(56px
 @keyframes h1in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .step{min-height:64svh}
 .step.last{min-height:70svh}
+
+@media(min-width:700px){
+ body{background:#0d1029!important}
+ body::before{opacity:.18!important;filter:blur(3px) saturate(.6)}
+ body::after{opacity:.12!important}
+ main{box-shadow:0 0 0 1px rgba(216,178,90,.25),0 0 120px rgba(0,0,0,.8)!important}
+ #fx{opacity:.2!important}
+}
 </style>
 </head><body>
 <canvas id="fx" aria-hidden="true"></canvas>

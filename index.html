@@ -391,6 +391,16 @@ main{padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:calc(56px
 .sparks i{background:#e8eeff!important;box-shadow:0 0 6px 1px rgba(190,205,255,.6)!important}
 .stage video,.a-base{object-position:50% 30%}
 .a-base{object-fit:cover}
+
+.hero1{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 22px calc(18px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(180deg,transparent,rgba(12,15,36,.75) 40%,rgba(12,15,36,.92));padding-top:70px;transition:opacity .4s,transform .4s;animation:h1in 1s ease .4s backwards}
+.hero1 h1{font-size:clamp(44px,12.5vw,58px);line-height:1.1;margin:0 0 16px;background:none!important;-webkit-text-fill-color:#f6efe0;color:#f6efe0;text-shadow:0 2px 24px rgba(0,0,0,.85);animation:none!important}
+.hero1 .btn{width:100%;max-width:360px;margin:0 auto}
+.hero1 .dline{margin:12px 0 8px;font-size:14px;color:#e9dcc0}.hero1 .dline b{color:#f6efe0;font-family:"Noto Serif KR",serif;font-weight:900;margin-right:6px}
+.hero1 .shint{position:static;transform:none;margin:4px auto 0}
+.stage.scrolled .hero1{opacity:0;transform:translateY(20px);pointer-events:none}
+@keyframes h1in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.step{min-height:64svh}
+.step.last{min-height:70svh}
 </style>
 </head><body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -473,15 +483,12 @@ function home(){
  app.innerHTML=`<div class=scrolly id=scrolly>
  <div class=stage><div class=anim role=img aria-label="하늘의 염라대왕이 흐릿하다가 선명해지고, 그 아래 태산, 영주, 강림이 나란히 선다"><div class=kbw><div class=kb><img class=a-base src="${MO.base}" alt=""><img class=a-yr src="${MO.yr}" alt=""></div></div><div class=fog></div><div class=tals>${[0,1,2,3,4,5,6].map(n=>`<i style="--n:${n}"></i>`).join('')}</div><div class=sparks>${Array.from({length:16},(_,n)=>`<i style="--n:${n}"></i>`).join('')}</div></div><div class=dim></div>
   <div class=topbar><span class=logo><b aria-hidden=true></b>월하노벨</span><span class=tb>신작</span></div>
-  <div class=shint aria-hidden=true><span>스크롤</span><i></i></div></div>
+  <div class=hero1><h1>저승차사<br>적성검사</h1><button class="btn glow" id=go>나는 누구와 닮았을까?</button><p class=dline><b>${dday()}</b>3월 2일 월하노벨 첫 화 공개</p><div class=shint aria-hidden=true><i></i></div></div></div>
  <div class=steps>
   <div class="step s0"></div>
-  <div class=step><p class=novel>「이제 현생은 모르겠고<br>저승의 후계자나 되렵니다」</p></div>
-  <div class=step><h1>저승차사<br>적성검사</h1></div>
-  <div class=step><p class=logline>저승차사가 되면,<br><em>이승에서는 죽는다.</em></p></div>
+  <div class=step><p class=novel>「이제 현생은 모르겠고<br>저승의 후계자나 되렵니다」</p><p class=logline style="margin-top:18px">저승차사가 되면,<br><em>이승에서는 죽는다.</em></p></div>
   <div class="step last"><p class=what>10문항으로 찾는<br><b>소설 속 나와 닮은 인물</b></p>
-   <button class="btn glow" id=go>나는 누구와 닮았을까?</button>
-   <p class=dline><b>${dday()}</b>3월 2일 월하노벨 첫 화 공개</p></div>
+   <button class="btn glow go2">테스트 시작하기</button></div>
  </div></div>
  <section class="hanji cast rv"><span class=vband>나오는 이들</span>
  <ul>${['t','g','y','r'].map(k=>`<li><i ${bg(k)}></i><b>${T[k].name}</b><span>${T[k].blurb}</span></li>`).join('')}</ul>${MTN}<span class=nak aria-label="차사지인 도장"><i>之</i><i>差</i><i>印</i><i>使</i></span></section>${FOOT}`;
@@ -491,7 +498,7 @@ function home(){
  const onS=()=>{if(!document.body.contains(sc)){removeEventListener('scroll',onS);return}const r=sc.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(innerHeight*1.2)));st.style.setProperty('--p',p);st.classList.toggle('scrolled',r.top<-20)};
  addEventListener('scroll',onS,{passive:true});onS();
 
- document.getElementById('go').onclick=()=>{AU.play('page');prologue(0)};
+ const goS=()=>{AU.play('page');prologue(0)};document.getElementById('go').onclick=goS;app.querySelector('.go2').onclick=goS;
 }
 const SK=[
 `<svg class=sk viewBox="0 0 320 180" role="img" aria-label="심방이 장구를 치는 굿판 낙서">
